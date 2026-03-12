@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --deep-void: #0a0a0b;
+  --pokedex-red: #d30a40;
+  --cyber-cyan: #00f2ff;
+  --electric-yellow: #ffde00;
+  --slate-glass: rgba(30, 30, 35, 0.7);
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #131318, var(--deep-void) 48%);
+  color: #e8e8ec;
+}
+
+.scanlines::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.05) 50%, transparent 50%);
+  background-size: 100% 4px;
+  opacity: 0.09;
+  mix-blend-mode: soft-light;
+}
+
+.glass {
+  background: var(--slate-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon {
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.grid-fade {
+  animation: fade-in 500ms var(--ease-quint) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
